@@ -1,7 +1,7 @@
-import React from 'react';
-import Icon from '../atoms/Icon';
-import { STUDIO_INFO } from '../../data/landingData';
-import logo from '../../assets/logo.jpeg'
+import React from "react";
+import Icon from "../atoms/Icon";
+import { STUDIO_INFO } from "../../data/landingData";
+import logo from "../../assets/logo.jpeg";
 
 /**
  * Footer Organism
@@ -40,7 +40,10 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="call" className="text-[18px] text-secondary shrink-0" />
+              <Icon
+                name="call"
+                className="text-[18px] text-secondary shrink-0"
+              />
               <span>{STUDIO_INFO.phone}</span>
             </a>
             <a
@@ -60,18 +63,10 @@ export default function Footer() {
 
         {/* Bottom Legal / Policies Bar */}
         <div className="pt-6 border-t border-surface-container-high flex flex-col md:flex-row items-center justify-between gap-4 text-on-surface-variant font-body-sm text-body-sm">
-          <p>© {new Date().getFullYear()} Emuná Estudio Pilates. Todos los derechos reservados.</p>
-          <div className="flex items-center gap-6 flex-wrap">
-            <a href="#tarifas" className="hover:text-primary transition-colors">
-              Términos y Condiciones
-            </a>
-            <a href="#tarifas" className="hover:text-primary transition-colors">
-              Políticas de Cancelación ({STUDIO_INFO.cancelationWindowHours} hs)
-            </a>
-            <a href="#inicio" className="hover:text-primary transition-colors">
-              Privacidad
-            </a>
-          </div>
+          <p>
+            © {new Date().getFullYear()} Emuná Estudio Pilates. Todos los
+            derechos reservados.
+          </p>
         </div>
       </div>
     </footer>

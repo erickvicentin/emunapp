@@ -105,8 +105,7 @@ export default function PricingSection() {
         <div className="flex items-center gap-2.5">
           <Icon name="info" className="text-secondary text-[20px] shrink-0" />
           <span>
-            Aceptamos transferencias bancarias, tarjetas de débito/crédito y
-            Mercado Pago sin recargo.
+            Aceptamos transferencias bancarias y efectivo.
           </span>
         </div>
         <a
