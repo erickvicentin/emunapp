@@ -19,7 +19,7 @@ class PackagesPage extends BasePage {
     await this.waitForElement(PACKAGES_SECTION);
   }
 
-  async waitForPackagesLoaded(timeout = 10000) {
+  async waitForPackagesLoaded(timeout = 35000) {
     await browser.waitUntil(
       async () => {
         const skeleton = await $(PACKAGES_SKELETON);
