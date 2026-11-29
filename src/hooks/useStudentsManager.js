@@ -51,14 +51,12 @@ export function useStudentsManager() {
 
     const unsubscribe = subscribeCustomerStudents(
       (remoteStudents) => {
-        setStudents(
-          remoteStudents.length > 0 ? remoteStudents : INITIAL_MOCK_STUDENTS
-        );
+        setStudents(remoteStudents);
         setIsLoadingStudents(false);
       },
       (error) => {
         console.warn('No se pudieron cargar los alumnos desde Firestore:', error.message);
-        setStudents(INITIAL_MOCK_STUDENTS);
+        setStudents([]);
         setIsLoadingStudents(false);
       }
     );
