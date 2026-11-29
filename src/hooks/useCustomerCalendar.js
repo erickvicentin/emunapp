@@ -119,13 +119,13 @@ export function useCustomerCalendar({ uid, userName, userEmail, isEnabled = true
       () => {}
     );
 
-    Promise.all([fetchCobrosConfig(), fetchPackages()])
-      .then(([cfg, pkgs]) => {
+    Promise.allSettled([fetchCobrosConfig(), fetchPackages()]).then(
+      ([cfgResult, pkgsResult]) => {
         if (!active) return;
-        setCobrosConfig(cfg);
-        setPackages(pkgs);
-      })
-      .catch(() => {});
+        if (cfgResult.status === 'fulfilled') setCobrosConfig(cfgResult.value);
+        if (pkgsResult.status === 'fulfilled') setPackages(pkgsResult.value);
+      }
+    );
 
     return () => {
       active = false;

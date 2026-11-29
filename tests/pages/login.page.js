@@ -7,6 +7,16 @@ const CUSTOMER_SIDEBAR = '[data-testid="customer-sidebar"]';
 class LoginPage {
   async open() {
     await browser.url('/login');
+    const hadSession = await browser.execute(() => {
+      const hasLocal = localStorage.length > 0 || sessionStorage.length > 0;
+      localStorage.clear();
+      sessionStorage.clear();
+      indexedDB.deleteDatabase('firebaseLocalStorageDb');
+      return hasLocal;
+    });
+    if (hadSession) {
+      await browser.url('/login');
+    }
   }
 
   async submitCredentials(email, password) {

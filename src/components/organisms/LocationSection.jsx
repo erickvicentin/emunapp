@@ -21,8 +21,7 @@ export default function LocationSection() {
               En el corazón residencial de Resistencia
             </h2>
             <p className="font-body-md text-body-md text-on-surface-variant mb-space-md leading-relaxed">
-              Un punto calmo y accesible a minutos del centro cívico, con veredas
-              anchas y seguridad para tu llegada en cualquier horario del día.
+              Un punto calmo y accesible a cuadras del macrocentro.
             </p>
 
             <div className="space-y-5">

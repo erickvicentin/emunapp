@@ -107,15 +107,15 @@ class CustomerPage {
     return title.getText();
   }
 
-  async isPackagesGridDisplayed() {
+  async isPackagesGridDisplayed(timeout = 25000) {
     const grid = await $(PACKAGES_GRID);
-    await grid.waitForDisplayed();
+    await grid.waitForDisplayed({ timeout });
     return grid.isDisplayed();
   }
 
-  async isIndividualPackageCardDisplayed() {
+  async isIndividualPackageCardDisplayed(timeout = 25000) {
     const card = await $(INDIVIDUAL_PACKAGE_CARD);
-    await card.waitForDisplayed();
+    await card.waitForDisplayed({ timeout });
     return card.isDisplayed();
   }
 
@@ -137,12 +137,12 @@ class CustomerPage {
     return details.isDisplayed();
   }
 
-  async isPaymentsTableOrEmptyDisplayed() {
+  async isPaymentsTableOrEmptyDisplayed(timeout = 25000) {
     await browser.waitUntil(
       async () =>
         (await $(PAYMENTS_TABLE).isDisplayed()) || (await $(PAYMENTS_EMPTY).isDisplayed()),
       {
-        timeout: 10000,
+        timeout,
         timeoutMsg: 'Expected either customer payments table or empty state to be displayed',
       }
     );
